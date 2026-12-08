@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taitaja Yrittäjä – Business Challenge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f1f5f9;
+font-family:Arial,sans-serif}
+header{padding:28px 6%;background:#17263b}
+header h1{margin:0;color:#66e0b0}
+header p{color:#bdc9d8}
+main{max-width:950px;margin:25px auto;padding:15px}
+.card{background:#1b2b40;padding:22px;border-radius:14px;
+margin-bottom:18px;border:1px solid #35465c}
+h2{color:#66e0b0}
+h3{margin-bottom:7px}
+label{display:block;margin:15px 0 7px;font-weight:bold}
+textarea,input{width:100%;padding:12px;border-radius:8px;
+border:1px solid #52647a;background:#101827;color:white;
+font:inherit}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:8px;padding:12px 17px;
+font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+.primary{background:#66e0b0;color:#10251e}
+.secondary{background:#344963;color:white}
+.hint{display:none;background:#293e55;padding:12px;
+border-radius:8px;margin-top:8px;color:#d5e7f5}
+small{color:#b4c3d4}
+.progress{height:9px;background:#35465c;border-radius:10px;
+overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:#66e0b0;width:0%}
+.result{font-size:25px;color:#66e0b0;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+a{color:#66e0b0}
+</style>
+</head>
+<body>
+<header>
+<h1>TAITAJA YRITTÄJÄ</h1>
+<p>Business Challenge – harjoittele kohti semifinaalia</p>
+</header>
+<main>
+
+<div class="card">
+<h2>🚀 Uusi kilpailutehtävä</h2>
+<p id="case">Paina alla olevaa painiketta aloittaaksesi.</p>
+<button class="primary" onclick="newCase()">Arvo uusi yrityscase</button>
+<button class="secondary" onclick="resetGame()">Tyhjennä vastaukset</button>
+<p><small>Tehtävät ovat harjoitustehtäviä, eivät virallisia kilpailutehtäviä.</small></p>
+</div>
+
+<div class="card">
+<h2>1. Tiimin osaaminen – 10 p</h2>
+<p>Mitä osaamista yrityksen perustajilla on?</p>
+<textarea id="skills" placeholder="Kirjoita vahvuudet, taidot ja osaaminen..."></textarea>
+<button class="secondary" onclick="hint(0)">💡 Pyydä vinkki</button>
+<div class="hint" id="hint0">
+Mieti koulutusta, harrastuksia, työkokemusta ja teknisiä taitoja.
+Voit hyödyntää myös omia vahvuuksiasi. Mieti, miten ne auttavat
+yrityksen perustamisessa.
+</div>
+</div>
+
+<div class="card">
+<h2>2. Asiakasymmärrys – 20 p</h2>
+<label>Kuka on asiakkaasi?</label>
+<textarea id="customer" placeholder="Kohderyhmä..."></textarea>
+<label>Mitä asiakas tarvitsee tai mikä häntä harmittaa?</label>
+<textarea id="problem" placeholder="Asiakkaan ongelma..."></textarea>
+<label>Mitä asiakas ajattelee, tuntee ja tekee?</label>
+<textarea id="empathy" placeholder="Empatiakartta..."></textarea>
+<button class="secondary" onclick="hint(1)">💡 Pyydä vinkki</button>
+<div class="hint" id="hint1">
+Kuvittele yksi oikea asiakastyyppi. Mitä hän näkee ympärillään?
+Mitä hän kuulee muilta? Mitä hän sanoo ja tekee?
+Mikä häntä huolettaa? Mitä hän haluaa saavuttaa?
+</div>
+</div>
+
+<div class="card">
+<h2>3. Ideointi ja arvolupaus – 20 p</h2>
+<label>Mikä on yrityksen liikeidea?</label>
+<textarea id="idea" placeholder="Mitä yrityksesi myy tai tarjoaa?"></textarea>
+<label>Mikä tekee ideasta erilaisen?</label>
+<textarea id="difference" placeholder="Kilpailuetu..."></textarea>
+<label>Mikä on arvolupauksesi?</label>
+<textarea id="value" placeholder="Miksi asiakas ostaisi juuri sinulta?"></textarea>
+<button class="secondary" onclick="hint(2)">💡 Pyydä vinkki</button>
+<div class="hint" id="hint2">
+Arvolupaus vastaa kysymykseen: mitä hyötyä asiakas saa?
+Kerro selkeästi, minkä ongelman ratkaiset ja miksi ratkaisusi
+on parempi tai erilainen kuin nykyiset vaihtoehdot.
+</div>
+</div>
+
+<div class="card">
+<h2>4. Prototyyppi – 20 p</h2>
+<label>Miten havainnollistat tuotteen tai palvelun?</label>
+<textarea id="prototype" placeholder="Kuvaile mallia, piirrosta tai palvelupolkua..."></textarea>
+<label>Miten testaat ideaa oikeilla asiakkailla?</label>
+<textarea id="test" placeholder="Testaussuunnitelma..."></textarea>
+<button class="secondary" onclick="hint(3)">💡 Pyydä vinkki</button>
+<div class="hint" id="hint3">
+Prototyyppi voi olla pahvimalli, piirros, digitaalinen näkymä,
+mainosluonnos tai palvelupolku. Sen ei tarvitse olla valmis tuote.
+Kerro, miten keräät palautetta ja mitä muutat palautteen perusteella.
+</div>
+</div>
+
+<div class="card">
+<h2>5. Liiketoimintasuunnitelma – 30 p</h2>
+<label>Yrityksen nimi ja yritysmuoto</label>
+<textarea id="company" placeholder="Esimerkiksi Oy, toiminimi tai osuuskunta..."></textarea>
+<label>Markkinointi ja myyntikanavat</label>
+<textarea id="marketing" placeholder="Miten asiakkaat löytävät yrityksesi?"></textarea>
+<label>Tulot ja rahoitus</label>
+<textarea id="finance" placeholder="Mistä tulot muodostuvat? Miten toiminta rahoitetaan?"></textarea>
+<label>Vastuullisuus ja kestävä kehitys</label>
+<textarea id="sustainability" placeholder="Miten huomioit ympäristön ja ihmiset?"></textarea>
+<label>Liiketoiminnan riskit</label>
+<textarea id="risks" placeholder="Mitkä asiat voivat epäonnistua ja miten varaudut?"></textarea>
+<button class="secondary" onclick="hint(4)">💡 Pyydä vinkki</button>
+<div class="hint" id="hint4">
+Tutki yritysmuotoja PRH:n ja Suomi.fi:n sivuilta.
+Verotusasioita löydät Verohallinnolta. Rahoituksessa voit
+pohtia omaa pääomaa, lainaa ja mahdollisia tukia.
+</div>
+</div>
+
+<div class="card">
+<h2>🧮 Kannattavuuslaskuri</h2>
+<div class="grid">
+<div><label>Myyntihinta (€)</label><input id="price" type="number" value="100"></div>
+<div><label>Muuttuvat kulut / tuote (€)</label><input id="variable" type="number" value="40"></div>
+<div><label>Kiinteät kulut / kk (€)</label><input id="fixed" type="number" value="1200"></div>
+<div><label>Arvioitu myyntimäärä / kk</label><input id="quantity" type="number" value="30"></div>
+</div>
+<button class="primary" onclick="calculate()">Laske kannattavuus</button>
+<div id="calculation"></div>
+<small>Laskelma on yksinkertaistettu harjoitus. Ei sisällä kaikkia veroja tai muita yrityksen kuluja.</small>
+</div>
+
+<div class="card">
+<h2>🎤 Esittele yrityksesi</h2>
+<textarea id="pitch" placeholder="Kerro noin neljän minuutin esitys: ongelma, ratkaisu, asiakkaat, ansainta ja miksi idea toimii..."></textarea>
+<button class="secondary" onclick="hint(5)">💡 Esitysvinkki</button>
+<div class="hint" id="hint5">
+Aloita asiakkaan ongelmasta. Esittele ratkaisusi, kerro
+sen hyödyistä, ansaintamallista ja siitä, miten toteutat idean.
+Päätä vahvaan perusteluun.
+</div>
+</div>
+
+<div class="card">
+<h2>🏆 Kilpailun tulos</h2>
+<div class="progress"><div id="bar"></div></div>
+<div class="result" id="score">0 / 100 pistettä</div>
+<p id="feedback">Täytä tehtävät ja arvioi omaa osaamistasi.</p>
+<button class="primary" onclick="grade()">Tarkista vastaukset ja pisteet</button>
+</div>
+
+<div class="card">
+<h2>📚 Mistä löydän tietoa?</h2>
+<p><a href="https://www.prh.fi/" target="_blank">PRH – yrityksen perustaminen ja yritysmuodot</a></p>
+<p><a href="https://www.vero.fi/" target="_blank">Verohallinto – verotus ja ALV</a></p>
+<p><a href="https://www.ytj.fi/" target="_blank">YTJ – yritysten tiedot</a></p>
+<p><a href="https://www.suomi.fi/" target="_blank">Suomi.fi – yrittäjän oppaat</a></p>
+<p><a href="https://stat.fi/" target="_blank">Tilastokeskus – markkina- ja väestötiedot</a></p>
+<p><a href="https://taitaja.fi/fi/lajit/palvelut/310-yrittajyys/" target="_blank">Taitaja – yrittäjyyden virallinen lajikuvaus</a></p>
+</div>
+</main>
+
+<script>
+const cases=[
+{
+name:"Kiertotalousyritys",
+desc:"Kotitalouksissa on paljon tavaroita, joita käytetään vain harvoin. Kehitä yritys, joka auttaa ihmisiä jakamaan, vuokraamaan tai kunnostamaan tavaroita."
+},
+{
+name:"Nuorten palveluyritys",
+desc:"Nuoret tarvitsevat helpon tavan löytää paikallisia palveluita. Kehitä uusi palvelu, joka auttaa nuoria ja paikallisia yrityksiä kohtaamaan."
+},
+{
+name:"Vastuullinen ruokapalvelu",
+desc:"Ravintoloissa ja kaupoissa syntyy ruokahävikkiä. Kehitä liiketoimintamalli, joka vähentää hävikkiä ja tuottaa asiakkaille hyötyä."
+},
+{
+name:"Matkailun uusi palvelu",
+desc:"Pienellä paikkakunnalla on matkailijoita, mutta palveluita on vaikea löytää. Kehitä uudenlainen matkailupalvelu."
+},
+{
+name:"Älykäs arki",
+desc:"Ihmisten arki on kiireistä. Kehitä tuote tai palvelu, joka helpottaa arjen tehtäviä ja säästää aikaa."
+},
+{
+name:"Nuorten harrastuspalvelu",
+desc:"Monen on vaikea löytää sopivaa harrastusta tai harrastuskaveria. Kehitä palvelu, joka ratkaisee tämän ongelman."
+},
+{
+name:"Paikallinen kierrätysidea",
+desc:"Paikallisilla yrityksillä syntyy käyttökelpoista ylijäämämateriaalia. Kehitä siitä uusi tuote tai palvelu."
+}
+];
+
+function newCase(){
+const c=cases[Math.floor(Math.random()*cases.length)];
+document.getElementById("case").innerHTML=
+"<b>"+c.name+"</b><br><br>"+c.desc+
+"<br><br><b>Tehtävä:</b> Kehitä toimiva liikeidea, testaa sen asiakastarve ja laadi kevyt liiketoimintasuunnitelma.";
+resetGame();
+}
+
+function hint(n){
+const el=document.getElementById("hint"+n);
+el.style.display=el.style.display==="block"?"none":"block";
+}
+
+function resetGame(){
+document.querySelectorAll("textarea").forEach(x=>x.value="");
+document.getElementById("calculation").innerHTML="";
+document.getElementById("score").innerText="0 / 100 pistettä";
+document.getElementById("feedback").innerText="Täytä tehtävät ja arvioi osaamistasi.";
+document.getElementById("bar").style.width="0%";
+}
+
+function calculate(){
+const p=Number(document.getElementById("price").value);
+const v=Number(document.getElementById("variable").value);
+const f=Number(document.getElementById("fixed").value);
+const q=Number(document.getElementById("quantity").value);
+const out=document.getElementById("calculation");
+if(p<=v||p<=0||f<0||q<0){
+out.innerHTML="<p>⚠️ Tarkista luvut. Myyntihinnan pitää olla muuttuvia kuluja suurempi.</p>";
+return;
+}
+const contribution=p-v;
+const breakEven=Math.ceil(f/contribution);
+const profit=contribution*q-f;
+out.innerHTML="<p>Myyntikate / tuote: <b>"+contribution.toFixed(2)+" €</b></p>"+
+"<p>Kannattavuusraja: <b>"+breakEven+" tuotetta / kk</b></p>"+
+"<p>Arvioitu kuukausitulos ennen muita eriä: <b>"+profit.toFixed(2)+" €</b></p>";
+}
+
+const groups=[
+{ids:["skills"],weight:10},
+{ids:["customer","problem","empathy"],weight:20},
+{ids:["idea","difference","value"],weight:20},
+{ids:["prototype","test"],weight:20},
+{ids:["company","marketing","finance","sustainability","risks","pitch"],weight:30}
+];
+
+function grade(){
+let total=0;
+groups.forEach(g=>{
+let filled=0;
+g.ids.forEach(id=>{
+const el=document.getElementById(id);
+if(el.value.trim().length>=20)filled++;
+});
+total+=g.weight*(filled/g.ids.length);
+});
+total=Math.round(total);
+document.getElementById("score").innerText=total+" / 100 pistettä";
+document.getElementById("bar").style.width=total+"%";
+let msg=total<40?"Aloita perusteista. Täydennä erityisesti asiakasta ja liikeideaa.":total<70?"Hyvä alku! Kehitä perusteluja ja liiketoiminnan toteutettavuutta.":total<90?"Hienoa! Tarkista vielä laskelmat, prototyyppi ja esitys.":"Kaikki kentät ovat hyvin täytettyjä. Seuraavaksi testaa idea oikeilla asiakkailla!";
+document.getElementById("feedback").innerText=msg+
+" Huomaa: pisteet mittaavat täyttämistä, eivät vielä vastausten todellista laatua.";
+}
+</script>
+</body>
+</html>
